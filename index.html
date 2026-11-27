@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shlok Raval</title>
+<meta name="description" content="Shlok Raval, robotics. M.S. Computer Science student at UMass Amherst and graduate lab assistant in the DARoS Lab.">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html">Shlok <span>Raval</span></a>
+  <ul>
+    <li><a class="active" href="index.html">about</a></li>
+    <li><a href="projects.html">projects</a></li>
+    <li><a href="cv.html">cv</a></li>
+    <li><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode">dark</button></li>
+  </ul>
+</div></nav>
+
+<main>
+  <h1><b>Shlok</b> Raval</h1>
+  <div class="links">
+    <a href="mailto:shlokraval03@gmail.com">email</a>
+    <a href="cv.html">cv</a>
+    <a href="https://linkedin.com/in/shlok-raval-d0308">linkedin</a>
+    <a href="https://github.com/ShlokRaval03">github</a>
+  </div>
+  <p class="tagline">Full-stack robotics, from motors to learning.</p>
+
+  <h2>about me</h2>
+  <section class="about">
+    <div class="profile">
+      <div class="ph">photo of Shlok</div>
+    </div>
+    <div class="bio">
+      <p>I'm a master's student in Computer Science at UMass Amherst, graduating in May 2027. I did my bachelor's there too, in computer science, computer engineering and math, so I usually end up working somewhere between a robot's electronics and its software.</p>
+      <p>I'm a graduate lab assistant in the DARoS Lab (Dynamic and Autonomous Robotic Systems) with Prof. Donghyun Kim. Right now I'm building ForTe, a 7-DoF arm for manipulation research with VLA policies, from the encoder board and motor firmware up to a MuJoCo digital twin. My undergraduate thesis asked whether the actuated toes on PresToe, our lab's humanoid, make walking cheaper. I also captain the UMass NASA Lunabotics team.</p>
+      <p>I want to work on every part of a robot: the mechanical design, gears and motors, the electronics, the control, and the software and learning on top. Humanoids interest me most, along with dexterous hands, manipulation and medical robotics. I'd also love to get humanoids playing sports like soccer and boxing. I've played soccer for years and still do.</p>
+    </div>
+  </section>
+
+  <h2>news</h2>
+  <table class="news">
+    <tr><td class="date">Oct 2026</td><td>Started VLA-RL, a team project on training a small RL policy to correct a frozen SmolVLA policy in RoboCasa.</td></tr>
+    <tr><td class="date">Sep 2026</td><td>Started my M.S. in Computer Science at UMass as a Bay State Fellow, and started building <a href="projects.html#forte">ForTe</a>.</td></tr>
+    <tr><td class="date">Sep 2026</td><td>Finished my thesis, <a href="projects.html#gait">Model-Based Gait Optimization for a Humanoid with Actuated Toes</a>.</td></tr>
+    <tr><td class="date">May 2026</td><td>Graduated from UMass Amherst with B.S. degrees in Computer Science, Computer Engineering and Mathematics.</td></tr>
+    <tr><td class="date">Dec 2024</td><td>Joined the DARoS Lab.</td></tr>
+    <tr><td class="date">Sep 2024</td><td>Became captain of the UMass NASA Lunabotics team.</td></tr>
+  </table>
+
+  <h2>current projects</h2>
+
+  <div class="proj">
+    <div class="thumb"><div class="ph">photo / video: ForTe arm</div></div>
+    <div class="body">
+      <h3><a href="projects.html#forte">ForTe: a custom 7-DoF arm for VLA manipulation research</a></h3>
+      <div class="meta">DARoS Lab · Sep 2026 – today</div>
+      <p>I'm building this arm from scratch, from the mechanical design and electronics to motor control and the learning side. I designed a custom encoder board, wrote Teensy and STM32 firmware for CAN communication with the motors, and I'm building a MuJoCo digital twin so we can run VLA policies on the real arm.</p>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="thumb"><div class="ph">video: VLA-RL rollout</div></div>
+    <div class="body">
+      <h3><a href="projects.html#vlarl">VLA-RL: residual reinforcement learning on a frozen VLA policy</a></h3>
+      <div class="meta">Team project · Oct 2026 – Dec 2026</div>
+      <p>We train a TD3 residual policy that adds small, bounded corrections to the arm actions of a frozen SmolVLA policy on household tasks in RoboCasa, under randomized physics.</p>
+    </div>
+  </div>
+
+  <h2>selected projects</h2>
+
+  <div class="proj">
+    <div class="thumb"><div class="ph">figure: PresToe gait with and without toe</div></div>
+    <div class="body">
+      <h3><a href="projects.html#gait">Model-based gait optimization for a humanoid with actuated toes</a></h3>
+      <div class="meta">Undergraduate thesis · DARoS Lab · Feb 2026 – Sep 2026</div>
+      <p>Direct-collocation gait optimization in CasADi/IPOPT comparing PresToe against an identical robot with rigid feet. The toe lowered torque cost by <span style="white-space:nowrap">14–27%</span> and mechanical cost of transport by <span style="white-space:nowrap">15–23%</span>, mostly through the swing knee and hip. Along the way I found and documented 12 errors in my own pipeline.</p>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="thumb"><div class="ph">video: PresToe imitation in Isaac Lab</div></div>
+    <div class="body">
+      <h3><a href="projects.html#prestoe">PresToe motion-capture imitation</a></h3>
+      <div class="meta">DARoS Lab · Jun 2025 – Feb 2026</div>
+      <p>A motion-capture imitation pipeline in Isaac Sim / Isaac Lab that teaches PresToe human-like gaits, with RL for quick direction changes and lateral shuffles.</p>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="thumb"><div class="ph">photo: FOC motor controller</div></div>
+    <div class="body">
+      <h3><a href="projects.html#foc">FOC motor controller</a></h3>
+      <div class="meta">DARoS Lab</div>
+      <p>Motor controller hardware and firmware based on Ben Katz's design for the MIT Mini Cheetah actuator, calibrated and tuned on real motors.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:18px"><a href="projects.html">See all projects</a></p>
+</main>
+
+<footer>© 2026 Shlok Raval</footer>
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById('theme-btn');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { btn.textContent = isDark() ? 'light' : 'dark'; };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+}
+</script>
+</body>
+</html>

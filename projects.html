@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Shlok Raval</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html">Shlok <span>Raval</span></a>
+  <ul>
+    <li><a href="index.html">about</a></li>
+    <li><a class="active" href="projects.html">projects</a></li>
+    <li><a href="cv.html">cv</a></li>
+    <li><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode">dark</button></li>
+  </ul>
+</div></nav>
+
+<main>
+  <h1>Projects</h1>
+  <p class="tagline">Research in the DARoS Lab first, then hardware, team robots and other builds.</p>
+
+  <h2>research</h2>
+
+  <div class="proj" id="forte">
+    <div class="thumb"><div class="ph">photo / video: ForTe arm</div></div>
+    <div class="body">
+      <h3>ForTe: a custom 7-DoF arm for VLA manipulation research</h3>
+      <div class="meta">DARoS Lab · Sep 2026 – today · in progress</div>
+      <p>I'm building this arm from scratch for manipulation research with VLA policies, and I work on all of it, from the mechanical design and electronics to the motor control and the learning side.</p>
+      <ul>
+        <li>Leading the full mechatronic development of the arm, from the mechanical design to the control software</li>
+        <li>Designed a custom encoder board and wrote Teensy and STM32 firmware for CAN communication with the motors</li>
+        <li>Implementing MIT-mode motor control over CAN (position, velocity, Kp/Kd and feedforward torque commands)</li>
+        <li>Developing a MuJoCo digital twin for sim-to-real transfer, so we can run VLA policies on the real arm</li>
+      </ul>
+      <div class="tags"><span class="tag">STM32</span><span class="tag">Teensy</span><span class="tag">CAN</span><span class="tag">MuJoCo</span><span class="tag">VLA</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="vlarl">
+    <div class="thumb"><div class="ph">video: VLA-RL rollout</div></div>
+    <div class="body">
+      <h3>VLA-RL: residual reinforcement learning on a frozen VLA policy</h3>
+      <div class="meta">Team project · RoboCasa simulation · Oct 2026 – Dec 2026 · in progress</div>
+      <p>We wanted to see whether a small RL policy trained on top of a frozen VLA can fix its mistakes, and whether training it under randomized physics helps on household tasks it hasn't seen. All of us worked on every part below.</p>
+      <ul>
+        <li>Training a TD3 residual policy that adds small, bounded corrections to the six arm actions of a frozen SmolVLA policy on a PandaOmron robot, while SmolVLA keeps control of the base and gripper</li>
+        <li>Built a 59-value observation (proprioception, the pending VLA action and its position in the action chunk, and fridge geometry from the simulator) plus task rewards for closing a fridge, sliding a dishwasher rack and sorting bottles</li>
+        <li>Added randomized physics during training to test whether the residual transfers to unseen conditions and tasks</li>
+        <li>Made the experiments reproducible: separate random streams for simulator, policy and learner, same-seed reset audits, a zero-residual check that matches the frozen policy step for step, and a 39-test regression suite</li>
+        <li>Running the first CloseFridge pilots and evaluating against the frozen baseline with repeated seeds and recorded videos</li>
+      </ul>
+      <div class="tags"><span class="tag">TD3</span><span class="tag">SmolVLA</span><span class="tag">RoboCasa</span><span class="tag">PyTorch</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="gait">
+    <div class="thumb"><div class="ph">figure: PresToe gait with and without toe</div></div>
+    <div class="body">
+      <h3>Model-based gait optimization for a humanoid with actuated toes</h3>
+      <div class="meta">Undergraduate thesis · DARoS Lab · Feb 2026 – Sep 2026</div>
+      <p>I wanted to find out whether PresToe's actuated toes make walking cheaper, so I compared it against an identical robot with rigid feet.</p>
+      <ul>
+        <li>Derived an 11-coordinate sagittal Euler-Lagrange model of the robot from its MuJoCo model and verified it against an independent SymPy derivation to 1e-14</li>
+        <li>Built a multi-phase direct-collocation gait optimizer in CasADi/IPOPT with flat-foot, heel-off and toe-only contact phases, unilateral contact forces and an impact model at heel strike</li>
+        <li>Found that the toe lowers torque cost by <span style="white-space:nowrap">14–27%</span> and mechanical cost of transport by <span style="white-space:nowrap">15–23%</span> at <span style="white-space:nowrap">0.65–0.90 m/s</span>, mostly through the swing knee and hip</li>
+        <li>Built a QP-based whole-body controller in MuJoCo to track the planned gaits on the full 3D robot</li>
+        <li>Found and documented 12 errors in my own pipeline. Most of them had made the toe look better than it is, and fixing them shrank the effect to the numbers above</li>
+      </ul>
+      <div class="tags"><span class="tag">CasADi</span><span class="tag">IPOPT</span><span class="tag">trajectory optimization</span><span class="tag">MuJoCo</span><span class="tag">QP control</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="prestoe">
+    <div class="thumb"><div class="ph">video: PresToe imitation in Isaac Lab</div></div>
+    <div class="body">
+      <h3>PresToe motion-capture imitation</h3>
+      <div class="meta">DARoS Lab · Jun 2025 – Feb 2026</div>
+      <ul>
+        <li>Built a motion-capture imitation pipeline in Isaac Sim / Isaac Lab to teach PresToe stable, human-like gaits</li>
+        <li>Used reinforcement learning (reward shaping, hyperparameter sweeps, domain randomization) to add quick direction changes and lateral shuffles</li>
+        <li>Worked on multi-expert policy distillation to train one command-conditioned locomotion controller</li>
+        <li>Checked the policies with sim2sim transfer to MuJoCo and prepared the controllers for hardware deployment</li>
+      </ul>
+      <div class="tags"><span class="tag">Isaac Lab</span><span class="tag">RL</span><span class="tag">motion capture</span><span class="tag">sim2sim</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="foc">
+    <div class="thumb"><div class="ph">photo: FOC motor controller board</div></div>
+    <div class="body">
+      <h3>FOC motor controller and lab hardware</h3>
+      <div class="meta">DARoS Lab · Dec 2024 – today</div>
+      <ul>
+        <li>Built FOC motor controller hardware and firmware based on Ben Katz's design (MIT Mini Cheetah actuator), then calibrated and tuned it on real motors</li>
+        <li>Worked on the design and integration of custom motor controller and CAN communication boards</li>
+        <li>Improved sensor integration and limb control on PresToe, the lab's custom humanoid</li>
+        <li>Used neural rendering to build synthetic environments for real2sim testing of a guide dog robot</li>
+        <li>Deployed the Moondream VLM on a Raspberry Pi for semantic object labeling and goal-directed manipulation</li>
+      </ul>
+      <div class="tags"><span class="tag">FOC</span><span class="tag">motor control</span><span class="tag">CAN</span><span class="tag">real2sim</span></div>
+    </div>
+  </div>
+
+  <h2>hardware</h2>
+
+  <div class="proj" id="asic">
+    <div class="thumb"><div class="ph">image: sensor hub layout</div></div>
+    <div class="body">
+      <h3>Multi-interface sensor hub ASIC for robotic systems (45 nm)</h3>
+      <div class="meta">Feb 2026 – May 2026</div>
+      <p>I took this chip from Verilog to finished layout in one semester.</p>
+      <ul>
+        <li>Designed the ASIC to collect SPI, PWM and SAR ADC sensor data into a register file a host reads over SPI</li>
+        <li>Added 2-flip-flop CDC synchronizers and verified them under multi-domain stress at non-integer clock ratios</li>
+        <li>Wrote 6 self-checking testbenches, including a robot control-loop demo, and all of them pass</li>
+        <li>Synthesized and placed-and-routed at 50 MHz: 4,699 µm², 593 µW, +7.6 ns slack, zero DRC violations</li>
+      </ul>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Design Compiler</span><span class="tag">Innovus</span><span class="tag">45 nm</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="fpga">
+    <div class="thumb"><div class="ph">photo: Arty-A7 motor setup</div></div>
+    <div class="body">
+      <h3>Hardware-accelerated PID control on an Arty-A7 FPGA</h3>
+      <div class="meta">Dec 2025 – Jan 2026</div>
+      <ul>
+        <li>Wrote a fixed-point PID controller in Verilog using DSP slices for fast motor control</li>
+        <li>Built a closed-loop DC motor position controller with XADC feedback and PWM output</li>
+        <li>Measured latency, jitter and step response with Vivado ILA and an oscilloscope. The hardware version had 70% lower latency than the software one</li>
+        <li>Compared FPGA resource use and timing trade-offs between the designs</li>
+      </ul>
+      <div class="tags"><span class="tag">FPGA</span><span class="tag">Verilog</span><span class="tag">Vivado</span><span class="tag">PID</span></div>
+    </div>
+  </div>
+
+  <div class="proj" id="parakeyt">
+    <div class="thumb"><div class="ph">photo: ParaKeyt keyboard</div></div>
+    <div class="body">
+      <h3>ParaKeyt: parametric keyboard generator</h3>
+      <div class="meta">Sep 2025 – May 2026</div>
+      <ul>
+        <li>Built a generator that turns user specs into KiCad PCB layouts and CadQuery case models</li>
+        <li>Automated PCB placement, routing, DRC and export of Gerber, BOM and pick-and-place files so a board can be ordered directly</li>
+        <li>Wrote ATmega32U4 firmware that scans an N×M Hall-effect ADC matrix with NKRO, per-key remapping and USB HID</li>
+        <li>Added analog Hall sensing for per-key travel, adjustable actuation points, hair-trigger inputs and multi-input macros</li>
+      </ul>
+      <div class="tags"><span class="tag">KiCad</span><span class="tag">CadQuery</span><span class="tag">ATmega32U4</span><span class="tag">firmware</span></div>
+    </div>
+  </div>
+
+  <h2>team robots</h2>
+
+  <div class="proj" id="lunabotics">
+    <div class="thumb"><div class="ph">photo: Lunabotics robot</div></div>
+    <div class="body">
+      <h3>UMass NASA Lunabotics (team captain)</h3>
+      <div class="meta">Sep 2024 – today</div>
+      <p>I lead a team of 20+ mechanical, electrical and software students building a lunar robot that drives, digs and builds mounds of rock, both autonomously and by teleoperation.</p>
+      <ul>
+        <li>Integrating drivetrain control, sensors and power electronics on ESP32 and Raspberry Pi</li>
+        <li>Tested and refined drivetrain performance with the mechanical engineers so power delivery stayed consistent through design changes</li>
+        <li>Working on a real-time vision pipeline for the operator and a SLAM stack for autonomous localization and mapping</li>
+        <li>Run design reviews and give lectures on robotics basics so new members can contribute quickly</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proj" id="powerboard">
+    <div class="thumb"><div class="ph">photo: 48V power board</div></div>
+    <div class="body">
+      <h3>48V power board for the UMass Robotics Team quadruped</h3>
+      <div class="meta">Sep 2024 – May 2026</div>
+      <ul>
+        <li>Designed a 48V power board in KiCad with a high-side MOSFET and 200A inrush control, and simulated the transients in Multisim</li>
+        <li>Integrated and tested the board on the quadruped with bench and system-level load and protection tests</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>other projects</h2>
+
+  <div class="proj" id="gomudrive">
+    <div class="thumb"><div class="ph">video: GomuDrive in Isaac Sim</div></div>
+    <div class="body">
+      <h3>GomuDrive: rover in Isaac Sim</h3>
+      <div class="meta">May 2025</div>
+      <ul>
+        <li>Built a rover from scratch in Isaac Sim with collision meshes and realistic dynamic properties</li>
+        <li>Set up differential-drive teleoperation with OmniGraph and ROS 2</li>
+        <li>Added an RGB camera and a 2D LiDAR, streaming their data to ROS 2 for RViz</li>
+        <li>Built an autonomous navigation pipeline with ROS 2 path planning and obstacle avoidance to get through a course</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proj" id="uhpc">
+    <div class="thumb"><div class="ph">figure: UHPC heave plate</div></div>
+    <div class="body">
+      <h3>UHPC heave plates for floating offshore wind turbines</h3>
+      <div class="meta">iCons Renewable Energy project · Feb 2025 – Jun 2025</div>
+      <ul>
+        <li>Modeled concrete heave plates in OpenFAST/HydroDyn. They gave better surge, pitch and yaw damping than the steel baseline</li>
+        <li>Designed 36 m UHPC plates with 50% more surface area than steel plates at the same mass</li>
+        <li>Simulated 18 ecological scenarios in Ecopath, where UHPC increased pelagic and demersal biomass by <span style="white-space:nowrap">20–30%</span> over steel</li>
+        <li>Estimated operating costs of $1.35M versus $2.33M for steel, thanks to UHPC's corrosion resistance</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proj" id="cv-pipeline">
+    <div class="thumb"><div class="ph">image: stitched panorama</div></div>
+    <div class="body">
+      <h3>Computer vision and pattern recognition pipeline</h3>
+      <div class="meta">Apr 2025</div>
+      <ul>
+        <li>Built an image stitching pipeline with Harris corners and RANSAC homography estimation</li>
+        <li>Wrote a multi-scale Laplacian of Gaussian blob detector for scale-invariant features</li>
+        <li>Compared Local Binary Patterns and Gabor-CNN features for digit recognition, using a Gabor filter bank and a custom linear classifier trained with SGD and L2 regularization</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Shlok Raval</footer>
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById('theme-btn');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { btn.textContent = isDark() ? 'light' : 'dark'; };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  label();
+}
+</script>
+</body>
+</html>
