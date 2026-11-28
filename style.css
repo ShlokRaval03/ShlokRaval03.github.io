@@ -137,3 +137,29 @@ footer {
   .cv-entry .when { width: auto; }
   .nav ul { gap: 14px; }
 }
+
+/* Shlok's hand-drawn straw-hat logo: a mask painted in the accent colour, so it follows the theme */
+.logo {
+  display: inline-block; flex-shrink: 0;
+  aspect-ratio: 640 / 514;
+  background: var(--accent);
+  -webkit-mask: url(assets/logo-mask.png) center / contain no-repeat;
+          mask: url(assets/logo-mask.png) center / contain no-repeat;
+  filter: drop-shadow(var(--logo-glow, 0 0 0 transparent));
+}
+:root[data-theme=dark] { --logo-glow: 0 0 6px rgba(255, 63, 210, 0.6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --logo-glow: 0 0 6px rgba(255, 63, 210, 0.6); } }
+.nav .brand { display: inline-flex; align-items: center; gap: 8px; }
+.nav .brand .logo { width: 30px; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.hero-text { min-width: 0; }
+.hero .logo { width: 150px; transform: rotate(-8deg); transition: transform 0.4s ease; }
+.hero .logo:hover { transform: rotate(6deg) scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .hero .logo, .hero .logo:hover { transition: none; transform: rotate(-8deg); } }
+footer { display: flex; align-items: center; gap: 8px; }
+footer .logo { width: 22px; }
+@media (max-width: 640px) { .hero .logo { width: 92px; } }
+@media (max-width: 480px) {
+  .nav-inner { flex-wrap: wrap; row-gap: 6px; }
+  .nav ul { gap: 12px; }
+}

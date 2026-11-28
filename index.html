@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shlok Raval</title>
 <meta name="description" content="Shlok Raval, robotics. M.S. Computer Science student at UMass Amherst and graduate lab assistant in the DARoS Lab.">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
 <nav class="nav"><div class="nav-inner">
-  <a class="brand" href="index.html">Shlok <span>Raval</span></a>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Shlok <span>Raval</span></a>
   <ul>
     <li><a class="active" href="index.html">about</a></li>
     <li><a href="projects.html">projects</a></li>
@@ -21,14 +23,19 @@
 </div></nav>
 
 <main>
-  <h1><b>Shlok</b> Raval</h1>
-  <div class="links">
-    <a href="mailto:shlokraval03@gmail.com">email</a>
-    <a href="cv.html">cv</a>
-    <a href="https://linkedin.com/in/shlok-raval-d0308">linkedin</a>
-    <a href="https://github.com/ShlokRaval03">github</a>
-  </div>
-  <p class="tagline">Full-stack robotics, from hardware design to motor control to learning.</p>
+  <header class="hero">
+    <div class="hero-text">
+    <h1><b>Shlok</b> Raval</h1>
+    <div class="links">
+      <a href="mailto:shlokraval03@gmail.com">email</a>
+      <a href="cv.html">cv</a>
+      <a href="https://linkedin.com/in/shlok-raval-d0308">linkedin</a>
+      <a href="https://github.com/ShlokRaval03">github</a>
+    </div>
+    <p class="tagline">Full-stack robotics, from hardware design to motor control to learning.</p>
+    </div>
+    <span class="logo" role="img" aria-label="Shlok's logo: a smiling face under a straw hat"></span>
+  </header>
 
   <h2>about me</h2>
   <section class="about">
@@ -104,7 +111,7 @@
   <p style="margin-top:18px"><a href="projects.html">See all projects</a></p>
 </main>
 
-<footer>© 2026 Shlok Raval</footer>
+<footer><span class="logo" aria-hidden="true"></span>© 2026 Shlok Raval</footer>
 <script>
 {
   const root = document.documentElement, btn = document.getElementById('theme-btn');
