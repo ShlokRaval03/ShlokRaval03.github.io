@@ -127,10 +127,10 @@
 </script>
 <script>
 {
-  // Will of D.: the broken-neon D. sputters on at random every 6-10 seconds.
+  // Will of D.: the broken-neon D. sputters on at random every 5-7 seconds.
   const d = document.querySelector('.willd');
   if (d && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const next = () => setTimeout(() => { d.classList.add('on'); }, 6000 + Math.random() * 4000);
+    const next = () => setTimeout(() => { d.classList.add('on'); }, 5000 + Math.random() * 2000);
     d.addEventListener('animationend', () => { d.classList.remove('on'); next(); });
     setTimeout(() => d.classList.add('on'), 1500);
   }
