@@ -25,7 +25,7 @@
 <main>
   <header class="hero">
     <div class="hero-text">
-    <h1><b>Shlok</b> Raval</h1>
+    <h1><b>Shlok</b> <a class="willd" href="https://onepiece.fandom.com/wiki/Will_of_D." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"></a> Raval</h1>
     <div class="links">
       <a href="mailto:shlokraval03@gmail.com">email</a>
       <a href="cv.html">cv</a>
@@ -123,6 +123,17 @@
     label();
   });
   label();
+}
+</script>
+<script>
+{
+  // Will of D.: the broken-neon D. sputters on at random every 6-10 seconds.
+  const d = document.querySelector('.willd');
+  if (d && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const next = () => setTimeout(() => { d.classList.add('on'); }, 6000 + Math.random() * 4000);
+    d.addEventListener('animationend', () => { d.classList.remove('on'); next(); });
+    setTimeout(() => d.classList.add('on'), 1500);
+  }
 }
 </script>
 </body>

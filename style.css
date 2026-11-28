@@ -163,3 +163,42 @@ footer .logo { width: 22px; }
   .nav-inner { flex-wrap: wrap; row-gap: 6px; }
   .nav ul { gap: 12px; }
 }
+
+/* The "D." (Will of D.): a broken neon letter between Shlok and Raval.
+   The letter is drawn by CSS, so the page text, title and search results still read "Shlok Raval". */
+:root { --willd-dim: rgba(224, 17, 157, 0.16); --willd-lit-glow: none; --willd-anim: willd-fade; }
+:root[data-theme=dark] { --willd-dim: rgba(255, 63, 210, 0.22); --willd-lit-glow: 0 0 6px #ff3fd2, 0 0 18px rgba(255, 63, 210, 0.75), 0 0 34px rgba(255, 63, 210, 0.45); --willd-anim: willd-sputter; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --willd-dim: rgba(255, 63, 210, 0.22); --willd-lit-glow: 0 0 6px #ff3fd2, 0 0 18px rgba(255, 63, 210, 0.75), 0 0 34px rgba(255, 63, 210, 0.45); --willd-anim: willd-sputter; }
+}
+.willd { position: relative; display: inline-block; text-decoration: none; font-weight: 500; color: var(--willd-dim); }
+.willd::before { content: "D."; }
+.willd:hover { text-decoration: none; }
+.willd.on { animation: var(--willd-anim) 4.2s linear 1; }
+.willd:hover, .willd:focus-visible { color: var(--accent); text-shadow: var(--willd-lit-glow); animation: none; }
+.willd::after {
+  content: "Will of D."; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px);
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap;
+  color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 12px;
+  padding: 2px 10px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  text-shadow: none;
+}
+.willd:hover::after { opacity: 1; }
+@keyframes willd-sputter {
+  0%, 2%   { color: var(--willd-dim); text-shadow: none; }
+  3%, 5%   { color: var(--accent); text-shadow: var(--willd-lit-glow); }
+  6%, 8%   { color: var(--willd-dim); text-shadow: none; }
+  9%, 10%  { color: var(--accent); text-shadow: var(--willd-lit-glow); }
+  11%, 14% { color: var(--willd-dim); text-shadow: none; }
+  15%, 16% { color: var(--accent); text-shadow: var(--willd-lit-glow); }
+  17%, 19% { color: var(--willd-dim); text-shadow: none; }
+  21%, 68% { color: var(--accent); text-shadow: var(--willd-lit-glow); }
+  70%      { color: var(--willd-dim); text-shadow: none; }
+  72%, 76% { color: var(--accent); text-shadow: var(--willd-lit-glow); }
+  79%, 100%{ color: var(--willd-dim); text-shadow: none; }
+}
+@keyframes willd-fade {
+  0%, 100% { color: var(--willd-dim); }
+  25%, 70% { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .willd.on { animation: none; } }
