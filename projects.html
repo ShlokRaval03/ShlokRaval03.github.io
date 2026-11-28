@@ -36,7 +36,7 @@
       <ul>
         <li>Leading the full mechatronic development of the arm, from the mechanical design to the control software</li>
         <li>Designed a custom encoder board and wrote Teensy and STM32 firmware for CAN communication with the motors</li>
-        <li>Implementing MIT-mode motor control over CAN (position, velocity, Kp/Kd and feedforward torque commands)</li>
+        <li>Implementing MIT-mode motor control over CAN (position, velocity, Kp/Kd, and feedforward torque commands)</li>
         <li>Developing a MuJoCo digital twin for sim-to-real transfer, so we can run VLA policies on the real arm</li>
       </ul>
       <div class="tags"><span class="tag">STM32</span><span class="tag">Teensy</span><span class="tag">CAN</span><span class="tag">MuJoCo</span><span class="tag">VLA</span></div>
@@ -51,9 +51,9 @@
       <p>We wanted to see whether a small RL policy trained on top of a frozen VLA can fix its mistakes, and whether training it under randomized physics helps on household tasks it hasn't seen. All of us worked on every part below.</p>
       <ul>
         <li>Training a TD3 residual policy that adds small, bounded corrections to the six arm actions of a frozen SmolVLA policy on a PandaOmron robot, while SmolVLA keeps control of the base and gripper</li>
-        <li>Engineered a 59-value observation (proprioception, the pending VLA action and its position in the action chunk, and fridge geometry from the simulator) plus task rewards for closing a fridge, sliding a dishwasher rack and sorting bottles</li>
+        <li>Engineered a 59-value observation (proprioception, the pending VLA action and its position in the action chunk, and fridge geometry from the simulator) plus task rewards for closing a fridge, sliding a dishwasher rack, and sorting bottles</li>
         <li>Randomized the physics during training to test whether the residual transfers to unseen conditions and tasks</li>
-        <li>Locked down reproducibility: separate random streams for simulator, policy and learner, same-seed reset audits, a zero-residual check that matches the frozen policy step for step, and a 39-test regression suite</li>
+        <li>Locked down reproducibility: separate random streams for simulator, policy, and learner, same-seed reset audits, a zero-residual check that matches the frozen policy step for step, and a 39-test regression suite</li>
         <li>Running the first CloseFridge pilots and evaluating against the frozen baseline with repeated seeds and recorded videos</li>
       </ul>
       <div class="tags"><span class="tag">TD3</span><span class="tag">SmolVLA</span><span class="tag">RoboCasa</span><span class="tag">PyTorch</span></div>
@@ -68,7 +68,7 @@
       <p>I wanted to find out whether PresToe's actuated toes make walking cheaper, so I compared it against an identical robot with rigid feet.</p>
       <ul>
         <li>Derived an 11-coordinate sagittal Euler-Lagrange model of the robot from its MuJoCo model and verified it against an independent SymPy derivation to 1e-14</li>
-        <li>Formulated a multi-phase direct-collocation gait optimizer in CasADi/IPOPT with flat-foot, heel-off and toe-only contact phases, unilateral contact forces and an impact model at heel strike</li>
+        <li>Formulated a multi-phase direct-collocation gait optimizer in CasADi/IPOPT with flat-foot, heel-off, and toe-only contact phases, unilateral contact forces, and an impact model at heel strike</li>
         <li>Showed that the toe lowers torque cost by <span style="white-space:nowrap">14–27%</span> and mechanical cost of transport by <span style="white-space:nowrap">15–23%</span> at <span style="white-space:nowrap">0.65–0.90 m/s</span>, mostly through the swing knee and hip</li>
         <li>Put together a QP-based whole-body controller in MuJoCo to track the planned gaits on the full 3D robot</li>
         <li>Tracked down and documented 12 errors in my own pipeline. Most of them had made the toe look better than it is, and fixing them shrank the effect to the numbers above</li>
@@ -117,7 +117,7 @@
       <div class="meta">Feb 2026 – May 2026</div>
       <p>I took this chip from Verilog to finished layout in one semester.</p>
       <ul>
-        <li>Architected the ASIC to collect SPI, PWM and SAR ADC sensor data into a register file a host reads over SPI</li>
+        <li>Architected the ASIC to collect SPI, PWM, and SAR ADC sensor data into a register file a host reads over SPI</li>
         <li>Inserted 2-flip-flop CDC synchronizers and verified them under multi-domain stress at non-integer clock ratios</li>
         <li>Wrote 6 self-checking testbenches, including a robot control-loop demo, and all of them pass</li>
         <li>Synthesized and placed-and-routed at 50 MHz: 4,699 µm², 593 µW, +7.6 ns slack, zero DRC violations</li>
@@ -134,7 +134,7 @@
       <ul>
         <li>Implemented a fixed-point PID controller in Verilog using DSP slices for fast motor control</li>
         <li>Closed the loop on a DC motor position controller with XADC feedback and PWM output</li>
-        <li>Measured latency, jitter and step response with Vivado ILA and an oscilloscope. The hardware version had 70% lower latency than the software one</li>
+        <li>Measured latency, jitter, and step response with Vivado ILA and an oscilloscope. The hardware version had 70% lower latency than the software one</li>
         <li>Weighed FPGA resource use and timing trade-offs between the designs</li>
       </ul>
       <div class="tags"><span class="tag">FPGA</span><span class="tag">Verilog</span><span class="tag">Vivado</span><span class="tag">PID</span></div>
@@ -148,9 +148,9 @@
       <div class="meta">Sep 2025 – May 2026</div>
       <ul>
         <li>Developed a generator that turns user specs into KiCad PCB layouts and CadQuery case models</li>
-        <li>Automated PCB placement, routing, DRC and export of Gerber, BOM and pick-and-place files so a board can be ordered directly</li>
-        <li>Wrote ATmega32U4 firmware that scans an N×M Hall-effect ADC matrix with NKRO, per-key remapping and USB HID</li>
-        <li>Layered in analog Hall sensing for per-key travel, adjustable actuation points, hair-trigger inputs and multi-input macros</li>
+        <li>Automated PCB placement, routing, DRC, and export of Gerber, BOM, and pick-and-place files so a board can be ordered directly</li>
+        <li>Wrote ATmega32U4 firmware that scans an N×M Hall-effect ADC matrix with NKRO, per-key remapping, and USB HID</li>
+        <li>Layered in analog Hall sensing for per-key travel, adjustable actuation points, hair-trigger inputs, and multi-input macros</li>
       </ul>
       <div class="tags"><span class="tag">KiCad</span><span class="tag">CadQuery</span><span class="tag">ATmega32U4</span><span class="tag">firmware</span></div>
     </div>
@@ -163,9 +163,9 @@
     <div class="body">
       <h3>UMass NASA Lunabotics (team captain)</h3>
       <div class="meta">Sep 2024 – today</div>
-      <p>I lead a team of 20+ mechanical, electrical and software students building a lunar robot that drives, digs and builds mounds of rock, both autonomously and by teleoperation.</p>
+      <p>I lead a team of 20+ mechanical, electrical, and software students building a lunar robot that drives, digs, and builds mounds of rock, both autonomously and by teleoperation.</p>
       <ul>
-        <li>Integrating drivetrain control, sensors and power electronics on ESP32 and Raspberry Pi</li>
+        <li>Integrating drivetrain control, sensors, and power electronics on ESP32 and Raspberry Pi</li>
         <li>Tested and refined drivetrain performance with the mechanical engineers so power delivery stayed consistent through design changes</li>
         <li>Putting together a real-time vision pipeline for the operator and a SLAM stack for autonomous localization and mapping</li>
         <li>Run design reviews and give lectures on robotics basics so new members can contribute quickly</li>
@@ -207,7 +207,7 @@
       <h3>UHPC heave plates for floating offshore wind turbines</h3>
       <div class="meta">iCons Renewable Energy project · Feb 2025 – Jun 2025</div>
       <ul>
-        <li>Modeled concrete heave plates in OpenFAST/HydroDyn. They gave better surge, pitch and yaw damping than the steel baseline</li>
+        <li>Modeled concrete heave plates in OpenFAST/HydroDyn. They gave better surge, pitch, and yaw damping than the steel baseline</li>
         <li>Sized 36 m UHPC plates with 50% more surface area than steel plates at the same mass</li>
         <li>Simulated 18 ecological scenarios in Ecopath, where UHPC increased pelagic and demersal biomass by <span style="white-space:nowrap">20–30%</span> over steel</li>
         <li>Estimated operating costs of $1.35M versus $2.33M for steel, thanks to UHPC's corrosion resistance</li>
