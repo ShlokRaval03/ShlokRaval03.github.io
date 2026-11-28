@@ -202,3 +202,5 @@ footer .logo { width: 22px; }
   25%, 70% { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .willd.on { animation: none; } }
+
+.profile img.portrait { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
