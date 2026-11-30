@@ -3,38 +3,57 @@
    an entry here and a matching button in the page. */
 const GALLERIES = {
   forte: [
-    { src: "assets/forte-01.jpg", cap: "ForTe, assembled" },
-    { src: "assets/forte-02.jpg", cap: "Machined parts laid out before assembly" },
-    { src: "assets/forte-03.jpg", cap: "The parts and partial assembly, from above" },
-    { src: "assets/forte-04.jpg", cap: "Motor bring-up bench: two actuators, the CAN board, and a bench supply" },
-    { src: "assets/forte-05.jpg", cap: "Teensy-based CAN board" },
-    { src: "assets/forte-06.jpg", cap: "Two actuators on a printed test mount" },
-    { src: "assets/forte-07.jpg", cap: "Encoder board wired to an STM32 Nucleo" },
+    { src: "assets/forte-01.jpg", w: 884, h: 1174, cap: "ForTe, assembled" },
+    { src: "assets/forte-02.jpg", w: 1400, h: 1120, cap: "Machined parts laid out before assembly" },
+    { src: "assets/forte-03.jpg", w: 1300, h: 1400, cap: "The parts and partial assembly, from above" },
+    { src: "assets/forte-04.jpg", w: 1400, h: 1180, cap: "Motor bring-up bench: two actuators, the CAN board, and a bench supply" },
+    { src: "assets/forte-05.jpg", w: 1050, h: 1400, cap: "Teensy-based CAN board" },
+    { src: "assets/forte-06.jpg", w: 1400, h: 1215, cap: "Two actuators on a printed test mount" },
+    { src: "assets/forte-07.jpg", w: 1400, h: 1173, cap: "Encoder board wired to an STM32 Nucleo" },
   ],
   gait: [
-    { src: "assets/thesis-01.jpg", cap: "(a) PresToe walking (photo: DARoS Lab, UMass Amherst). (b) The sagittal model in a similar pose." },
-    { src: "assets/thesis-02.jpg", cap: "PresToe in the MuJoCo viewer" },
-    { src: "assets/thesis-03.jpg", cap: "Stance-foot contact phases for the toe robot (top) and the rigid-foot robot (bottom)" },
-    { src: "assets/thesis-04.jpg", cap: "Torque cost and mechanical cost of transport of the feasible gaits, 24 restarts per robot and condition" },
-    { src: "assets/thesis-05.jpg", cap: "Where the torque cost goes (a) and how stance time splits across contact phases (b), rigid (R) vs. toe (A)" },
+    { src: "assets/thesis-01.jpg", w: 1427, h: 1032, cap: "(a) PresToe walking (photo: DARoS Lab, UMass Amherst). (b) The sagittal model in a similar pose." },
+    { src: "assets/thesis-02.jpg", w: 710, h: 874, cap: "PresToe in the MuJoCo viewer" },
+    { src: "assets/thesis-03.jpg", w: 1434, h: 635, cap: "Stance-foot contact phases for the toe robot (top) and the rigid-foot robot (bottom)" },
+    { src: "assets/thesis-04.jpg", w: 1422, h: 583, cap: "Torque cost and mechanical cost of transport of the feasible gaits, 24 restarts per robot and condition" },
+    { src: "assets/thesis-05.jpg", w: 1399, h: 628, cap: "Where the torque cost goes (a) and how stance time splits across contact phases (b), rigid (R) vs. toe (A)" },
   ],
   fpga: [
-    { src: "assets/arty-01.jpg", cap: "The Arty A7 board" },
-    { src: "assets/arty-02.png", cap: "Vivado block design: MicroBlaze with an AXI timer for PWM, the XADC, GPIO, and a UART" },
+    { src: "assets/arty-01.jpg", w: 1400, h: 1192, cap: "The Arty A7 board" },
+    { src: "assets/arty-02.png", w: 1600, h: 564, cap: "Vivado block design: MicroBlaze with an AXI timer for PWM, the XADC, GPIO, and a UART" },
   ],
   lab: [
-    { src: "assets/lab-01.jpg", cap: "A motor and motor controller on a test stand for FOC calibration and tuning" },
-    { src: "assets/lab-02.jpg", cap: "A PresToe leg hung up for limb-control testing" },
-    { src: "assets/lab-03.jpg", cap: "The same leg lowered to the ground" },
-    { src: "assets/lab-04.png", cap: "PD gains set from each motor's reflected armature, a 10 Hz natural frequency, and a damping ratio of 2" },
+    { src: "assets/lab-01.jpg", w: 1390, h: 1149, cap: "A motor and motor controller on a test stand for FOC calibration and tuning" },
+    { src: "assets/lab-02.jpg", w: 516, h: 1256, cap: "A PresToe leg hung up for limb-control testing" },
+    { src: "assets/lab-03.jpg", w: 540, h: 1148, cap: "The same leg lowered to the ground" },
+    { src: "assets/lab-04.png", w: 903, h: 446, cap: "PD gains set from each motor's reflected armature, a 10 Hz natural frequency, and a damping ratio of 2" },
   ],
   powerboard: [
-    { src: "assets/power-01.png", cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
+    { src: "assets/power-01.png", w: 1460, h: 1098, cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
   ],
 };
 
 (() => {
-  let box, img, cap, count, strip, list = [], i = 0, lastFocus = null;
+  const small = src => src.replace(/\.(jpg|png)$/, "-s.jpg");
+  const loaded = new Set();       // full-size images already decoded
+  const pending = new Map();      // src -> Promise
+  function load(src) {
+    if (pending.has(src)) return pending.get(src);
+    const im = new Image();
+    im.decoding = "async";
+    const p = new Promise(res => {
+      im.onload = () => { loaded.add(src); res(true); };
+      im.onerror = () => res(false);
+    });
+    im.src = src;
+    pending.set(src, p);
+    return p;
+  }
+  function preloadGallery(name) {
+    (GALLERIES[name] || []).forEach((p, k) => { load(small(p.src)); if (k < 3) load(p.src); });
+  }
+
+  let box, img, cap, count, strip, spin, list = [], i = 0, lastFocus = null;
 
   function build() {
     box = document.createElement("div");
@@ -45,18 +64,20 @@ const GALLERIES = {
     box.innerHTML =
       '<button class="lb-close" aria-label="Close">&times;</button>' +
       '<button class="lb-prev" aria-label="Previous photo">&#8249;</button>' +
-      '<figure><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>' +
+      '<figure><div class="lb-frame"><img alt=""><span class="lb-spin" aria-hidden="true"></span></div>' +
+      '<figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>' +
       '<button class="lb-next" aria-label="Next photo">&#8250;</button>' +
       '<div class="lb-strip"></div>';
     document.body.appendChild(box);
-    img = box.querySelector("img");
+    img = box.querySelector(".lb-frame img");
+    spin = box.querySelector(".lb-spin");
     cap = box.querySelector(".lb-cap");
     count = box.querySelector(".lb-count");
     strip = box.querySelector(".lb-strip");
     box.querySelector(".lb-close").onclick = close;
     box.querySelector(".lb-prev").onclick = () => show(i - 1);
     box.querySelector(".lb-next").onclick = () => show(i + 1);
-    box.addEventListener("click", e => { if (e.target === box) close(); });
+    box.addEventListener("click", e => { if (e.target === box || e.target.tagName === "FIGURE") close(); });
     let x0 = null;
     box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", e => {
@@ -73,16 +94,37 @@ const GALLERIES = {
     });
   }
 
+  function fit() {
+    const it = list[i]; if (!it || !it.w) return;
+    const narrow = innerWidth <= 640;
+    const maxW = innerWidth - (narrow ? 16 : 128), maxH = innerHeight - 180;
+    const k = Math.min(maxW / it.w, maxH / it.h, narrow ? 3 : 1.6);
+    img.style.width = Math.round(it.w * k) + "px";
+    img.style.height = Math.round(it.h * k) + "px";
+  }
+  addEventListener("resize", () => { if (box && !box.hidden) fit(); });
+
   function show(n) {
     i = (n + list.length) % list.length;
-    img.src = list[i].src;
-    img.alt = list[i].cap;
-    cap.textContent = list[i].cap;
+    const item = list[i], want = i;
+    cap.textContent = item.cap;
     count.textContent = (i + 1) + " / " + list.length;
+    img.alt = item.cap;
     [...strip.children].forEach((t, k) => t.classList.toggle("on", k === i));
     const on = strip.children[i];
-    if (on) on.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    [i + 1, i - 1].forEach(k => { new Image().src = list[(k + list.length) % list.length].src; });
+    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    if (loaded.has(item.src)) {
+      img.src = item.src; img.classList.remove("lo"); spin.hidden = true;
+      fit();
+    } else {
+      img.src = small(item.src); img.classList.add("lo"); spin.hidden = false;
+      fit();
+      load(item.src).then(() => {
+        if (i !== want || box.hidden) return;
+        img.src = item.src; img.classList.remove("lo"); spin.hidden = true;
+      });
+    }
+    [i + 1, i - 1, i + 2].forEach(k => load(list[(k + list.length) % list.length].src));
   }
 
   function open(name, start) {
@@ -92,8 +134,9 @@ const GALLERIES = {
     strip.innerHTML = "";
     list.forEach((p, k) => {
       const t = document.createElement("button");
+      t.type = "button";
       t.setAttribute("aria-label", "Photo " + (k + 1));
-      t.innerHTML = '<img src="' + p.src + '" alt="" loading="lazy">';
+      t.innerHTML = '<img src="' + small(p.src) + '" alt="" width="64" height="64">';
       t.onclick = () => show(k);
       strip.appendChild(t);
     });
@@ -101,16 +144,27 @@ const GALLERIES = {
     box.hidden = false;
     document.documentElement.classList.add("lb-open");
     show(start || 0);
-    box.querySelector(".lb-close").focus();
+    box.querySelector(".lb-close").focus({ preventScroll: true });
   }
 
   function close() {
     box.hidden = true;
     document.documentElement.classList.remove("lb-open");
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   document.querySelectorAll("[data-gallery]").forEach(el => {
-    el.addEventListener("click", () => open(el.dataset.gallery, 0));
+    const name = el.dataset.gallery;
+    el.addEventListener("click", e => { e.preventDefault(); open(name, 0); });
+    ["pointerenter", "focus", "touchstart"].forEach(ev =>
+      el.addEventListener(ev, () => preloadGallery(name), { once: true, passive: true }));
   });
+
+  // once the page is idle, fetch the small previews so the lightbox opens instantly
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+  window.addEventListener("load", () => idle(() =>
+    document.querySelectorAll("[data-gallery]").forEach(el => {
+      const g = GALLERIES[el.dataset.gallery];
+      if (g) g.forEach(p => load(small(p.src)));
+    })));
 })();
