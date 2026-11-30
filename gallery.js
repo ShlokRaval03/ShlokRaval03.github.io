@@ -22,6 +22,15 @@ const GALLERIES = {
     { src: "assets/arty-01.jpg", cap: "The Arty A7 board" },
     { src: "assets/arty-02.png", cap: "Vivado block design: MicroBlaze with an AXI timer for PWM, the XADC, GPIO, and a UART" },
   ],
+  lab: [
+    { src: "assets/lab-01.jpg", cap: "A motor and motor controller on a test stand for FOC calibration and tuning" },
+    { src: "assets/lab-02.jpg", cap: "A PresToe leg hung up for limb-control testing" },
+    { src: "assets/lab-03.jpg", cap: "The same leg lowered to the ground" },
+    { src: "assets/lab-04.png", cap: "PD gains set from each motor's reflected armature, a 10 Hz natural frequency, and a damping ratio of 2" },
+  ],
+  powerboard: [
+    { src: "assets/power-01.png", cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
+  ],
 };
 
 (() => {
