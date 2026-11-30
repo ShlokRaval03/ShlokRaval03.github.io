@@ -33,6 +33,14 @@ const GALLERIES = {
     { src: "assets/power-01.png", w: 1460, h: 1098, cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
     { src: "assets/power-03.jpg", w: 1155, h: 780, cap: "The UMass Robotics Team quadruped in MuJoCo" },
   ],
+  parakeyt: [
+    { src: "assets/parakeyt-01.jpg", w: 1112, h: 1014, cap: "The ParaKeyt reference board: 16 Hall-effect sensors with an RP2040-Zero" },
+    { src: "assets/parakeyt-02.jpg", w: 1442, h: 1100, cap: "Plates, PCBs, keycaps, and a finished keyboard from the project" },
+    { src: "assets/parakeyt-03.jpg", w: 1840, h: 810, cap: "A full keyboard PCB from the generator, in the KiCad 3D viewer" },
+    { src: "assets/parakeyt-04.png", w: 1770, h: 1216, cap: "Reference board schematic: Hall sensors in a 4×4 matrix read through two TLA2528 ADCs" },
+    { src: "assets/parakeyt-05.jpg", w: 908, h: 1014, cap: "Generated plate and case in CadQuery" },
+    { src: "assets/parakeyt-06.png", w: 670, h: 670, cap: "The ParaKeyt logo" },
+  ],
 };
 
 (() => {
