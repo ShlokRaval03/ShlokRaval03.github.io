@@ -66,7 +66,7 @@ const GALLERIES = {
     { src: "assets/cv-02.jpg", w: 1348, h: 1912, cap: "Harris corner response (top) and the detected corners (bottom)" },
   ],
   uhpc: [
-    { src: "assets/uhpc-01.jpg", w: 1176, h: 622, cap: "The floating offshore wind turbine model with its semi-submersible platform" },
+    { src: "assets/uhpc-01.jpg", w: 622, h: 1176, cap: "The floating offshore wind turbine model with its semi-submersible platform" },
   ],
 };
 
