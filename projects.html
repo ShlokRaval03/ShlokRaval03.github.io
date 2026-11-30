@@ -32,10 +32,10 @@
     <div class="body">
       <h3>ForTe: a custom 7-DoF arm for VLA manipulation research</h3>
       <div class="meta">DARoS Lab · Sep 2026 – today · in progress</div>
-      <p>I'm building this arm from scratch for manipulation research with VLA policies, and I work on all of it, from the mechanical design and electronics to the motor control and the learning side.</p>
+      <p>I lead the build of this arm, which our lab designed for manipulation research with VLA policies, and I work on all of it, from the mechanical assembly and electronics to the motor control and the learning side.</p>
       <ul>
-        <li>Leading the full mechatronic development of the arm, from the mechanical design to the control software</li>
-        <li>Designed a custom encoder board and wrote Teensy and STM32 firmware for CAN communication with the motors</li>
+        <li>Reworked the CNC-machined elbow and wrist parts to remove gear backlash and match the CAD, so the hardware agrees with its MuJoCo twin</li>
+        <li>Adapted the encoder boards and wrote Teensy and STM32 firmware for CAN communication with the motors</li>
         <li>Implementing MIT-mode motor control over CAN (position, velocity, Kp/Kd, and feedforward torque commands)</li>
         <li>Developing a MuJoCo digital twin for sim-to-real transfer, so we can run VLA policies on the real arm</li>
       </ul>
@@ -93,7 +93,7 @@
   </div>
 
   <div class="proj" id="lab">
-    <div class="thumb"><button class="gallery" type="button" data-gallery="lab" aria-label="Open lab photos (4)"><img src="assets/lab-01-thumb.jpg" alt="Motor and motor controller on a test stand" width="200" height="250"><span class="count">4 images</span></button></div>
+    <div class="thumb"><button class="gallery" type="button" data-gallery="lab" aria-label="Open lab photos (5)"><img src="assets/lab-01-thumb.jpg" alt="Motor and motor controller on a test stand" width="200" height="250"><span class="count">5 images</span></button></div>
     <div class="body">
       <h3>Other lab work and research</h3>
       <div class="meta">DARoS Lab · Dec 2024 – today</div>
@@ -243,6 +243,6 @@
   label();
 }
 </script>
-<script src="gallery.js?v=feef531e"></script>
+<script src="gallery.js?v=d3afe289"></script>
 </body>
 </html>

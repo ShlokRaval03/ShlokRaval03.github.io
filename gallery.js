@@ -25,7 +25,8 @@ const GALLERIES = {
   lab: [
     { src: "assets/lab-01.jpg", w: 1390, h: 1149, cap: "A motor and motor controller on a test stand for FOC calibration and tuning" },
     { src: "assets/lab-02.jpg", w: 516, h: 1256, cap: "A PresToe leg hung up for limb-control testing" },
-    { src: "assets/lab-03.jpg", w: 540, h: 1148, cap: "The same leg lowered to the ground" },
+    { src: "assets/lab-05.jpg", w: 440, h: 1124, cap: "The same leg hanging with the knee straightened" },
+    { src: "assets/lab-03.jpg", w: 540, h: 1148, cap: "The leg lowered to the ground" },
     { src: "assets/lab-04.png", w: 903, h: 446, cap: "PD gains set from each motor's reflected armature, a 10 Hz natural frequency, and a damping ratio of 2" },
   ],
   powerboard: [
