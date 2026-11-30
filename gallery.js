@@ -18,6 +18,10 @@ const GALLERIES = {
     { src: "assets/thesis-04.jpg", cap: "Torque cost and mechanical cost of transport of the feasible gaits, 24 restarts per robot and condition" },
     { src: "assets/thesis-05.jpg", cap: "Where the torque cost goes (a) and how stance time splits across contact phases (b), rigid (R) vs. toe (A)" },
   ],
+  fpga: [
+    { src: "assets/arty-01.jpg", cap: "The Arty A7 board" },
+    { src: "assets/arty-02.png", cap: "Vivado block design: MicroBlaze with an AXI timer for PWM, the XADC, GPIO, and a UART" },
+  ],
 };
 
 (() => {
