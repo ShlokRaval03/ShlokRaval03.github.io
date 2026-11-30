@@ -11,6 +11,13 @@ const GALLERIES = {
     { src: "assets/forte-06.jpg", cap: "Two actuators on a printed test mount" },
     { src: "assets/forte-07.jpg", cap: "Encoder board wired to an STM32 Nucleo" },
   ],
+  gait: [
+    { src: "assets/thesis-01.jpg", cap: "(a) PresToe walking (photo: DARoS Lab, UMass Amherst). (b) The sagittal model in a similar pose." },
+    { src: "assets/thesis-02.jpg", cap: "PresToe in the MuJoCo viewer" },
+    { src: "assets/thesis-03.jpg", cap: "Stance-foot contact phases for the toe robot (top) and the rigid-foot robot (bottom)" },
+    { src: "assets/thesis-04.jpg", cap: "Torque cost and mechanical cost of transport of the feasible gaits, 24 restarts per robot and condition" },
+    { src: "assets/thesis-05.jpg", cap: "Where the torque cost goes (a) and how stance time splits across contact phases (b), rigid (R) vs. toe (A)" },
+  ],
 };
 
 (() => {
