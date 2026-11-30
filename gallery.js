@@ -52,6 +52,14 @@ const GALLERIES = {
     { src: "assets/asic-02.png", w: 1460, h: 1044, cap: "Block diagram: SPI, PWM, and ADC inputs pass through 2-FF synchronizers into a register file that the robot CPU reads over SPI" },
     { src: "assets/asic-03.png", w: 1124, h: 578, cap: "Readout over time from a test run" },
   ],
+  prestoe: [
+    { video: "assets/mimic-01.mp4", src: "assets/mimic-01.jpg", w: 1152, h: 652, cap: "A trained imitation policy walking PresToe in MuJoCo" },
+    { video: "assets/mimic-02.mp4", src: "assets/mimic-02.jpg", w: 1152, h: 672, cap: "Training: many copies of PresToe learning the motion in parallel" },
+    { video: "assets/mimic-03.mp4", src: "assets/mimic-03.jpg", w: 502, h: 478, cap: "The retargeted motion-capture reference for PresToe" },
+    { video: "assets/mimic-04.mp4", src: "assets/mimic-04.jpg", w: 956, h: 544, cap: "Tracking the reference motion in Isaac Lab" },
+    { src: "assets/mimic-05.png", w: 1839, h: 780, cap: "Tracking rewards for each term during training" },
+    { src: "assets/mimic-06.png", w: 1651, h: 522, cap: "Mean reward and episode length during training; episodes reach the 500-step limit" },
+  ],
 };
 
 (() => {
