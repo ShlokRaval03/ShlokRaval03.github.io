@@ -33,6 +33,7 @@ const GALLERIES = {
     { src: "assets/power-02.jpg", w: 1350, h: 1345, cap: "KiCad 3D view of the 48V power board" },
     { src: "assets/power-01.png", w: 1460, h: 1098, cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
     { src: "assets/power-03.jpg", w: 1155, h: 780, cap: "The UMass Robotics Team quadruped in MuJoCo" },
+    { src: "assets/power-04.png", w: 1107, h: 600, cap: "MOSFET transient thermal impedance curve from the datasheet" },
   ],
   parakeyt: [
     { src: "assets/parakeyt-06.png", w: 670, h: 670, cap: "The ParaKeyt logo" },
@@ -59,6 +60,13 @@ const GALLERIES = {
     { video: "assets/mimic-04.mp4", src: "assets/mimic-04.jpg", w: 956, h: 544, cap: "Tracking the reference motion in Isaac Lab" },
     { src: "assets/mimic-05.png", w: 1839, h: 780, cap: "Tracking rewards for each term during training" },
     { src: "assets/mimic-06.png", w: 1651, h: 522, cap: "Mean reward and episode length during training; episodes reach the 500-step limit" },
+  ],
+  cvpipe: [
+    { src: "assets/cv-01.jpg", w: 1348, h: 1696, cap: "Feature matches, RANSAC inliers, and the stitched panorama" },
+    { src: "assets/cv-02.jpg", w: 1348, h: 1912, cap: "Harris corner response (top) and the detected corners (bottom)" },
+  ],
+  uhpc: [
+    { src: "assets/uhpc-01.jpg", w: 1176, h: 622, cap: "The floating offshore wind turbine model with its semi-submersible platform" },
   ],
 };
 

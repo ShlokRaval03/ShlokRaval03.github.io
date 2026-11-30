@@ -183,10 +183,17 @@ html.lb-open { overflow: hidden; }
 .lb-strip button { flex: 0 0 auto; padding: 0; border-radius: 4px; overflow: hidden; opacity: .5; outline: 2px solid transparent; }
 .lb-strip button.on { opacity: 1; outline-color: #ff3fd2; }
 .lb-strip img { width: 64px; height: 64px; object-fit: cover; display: block; }
+.proj .thumb .nopic {
+  aspect-ratio: 4 / 5; border: 1.5px dashed var(--ph-border); border-radius: 6px; background: var(--ph-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; text-align: center;
+}
+.proj .thumb .nopic .logo { width: 96px; transform: rotate(-8deg); }
+.proj .thumb .nopic p { margin: 0; font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 640px) {
   .lightbox { padding: 48px 8px 100px; }
   .lb-prev, .lb-next { display: none; }
   .proj .thumb .gallery img { aspect-ratio: 16 / 10; }
+  .proj .thumb .nopic { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 640px) {
