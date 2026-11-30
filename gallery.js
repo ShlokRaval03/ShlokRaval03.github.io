@@ -29,7 +29,9 @@ const GALLERIES = {
     { src: "assets/lab-04.png", w: 903, h: 446, cap: "PD gains set from each motor's reflected armature, a 10 Hz natural frequency, and a damping ratio of 2" },
   ],
   powerboard: [
+    { src: "assets/power-02.jpg", w: 1350, h: 1345, cap: "KiCad 3D view of the 48V power board" },
     { src: "assets/power-01.png", w: 1460, h: 1098, cap: "Multisim model of the 48V high-side MOSFET switch and inrush control" },
+    { src: "assets/power-03.jpg", w: 1155, h: 780, cap: "The UMass Robotics Team quadruped in MuJoCo" },
   ],
 };
 
