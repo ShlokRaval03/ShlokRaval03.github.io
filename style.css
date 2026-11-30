@@ -127,6 +127,48 @@ footer {
   border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem;
 }
 
+/* project galleries */
+.proj .thumb .gallery {
+  display: block; position: relative; width: 100%; padding: 0; border: 0;
+  background: none; cursor: zoom-in; border-radius: 6px; overflow: hidden;
+}
+.proj .thumb .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .25s ease; }
+.proj .thumb .gallery:hover img { transform: scale(1.03); }
+.proj .thumb .gallery .count {
+  position: absolute; right: 6px; bottom: 6px; font-size: 0.72rem; padding: 1px 8px;
+  border-radius: 10px; background: rgba(0,0,0,.65); color: #fff;
+}
+[data-theme="dark"] .proj .thumb .gallery:hover { box-shadow: 0 0 0 1px var(--accent), 0 0 14px rgba(255,63,210,.35); }
+html.lb-open { overflow: hidden; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(5,5,8,.96); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 24px 64px 110px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+.lightbox figure img { max-width: 100%; max-height: calc(100vh - 180px); object-fit: contain; border-radius: 4px; }
+.lightbox figcaption { color: #ddd; font-size: 0.9rem; margin-top: 10px; display: flex; gap: 14px; }
+.lightbox .lb-count { color: #ff3fd2; }
+.lightbox button { background: none; border: 0; color: #fff; cursor: pointer; font: inherit; }
+.lb-close { position: absolute; top: 10px; right: 18px; font-size: 2.2rem !important; line-height: 1; }
+.lb-prev, .lb-next { position: absolute; top: 45%; font-size: 3rem !important; padding: 0 14px; opacity: .8; }
+.lb-prev { left: 4px; } .lb-next { right: 4px; }
+.lightbox button:hover { color: #ff3fd2; opacity: 1; }
+.lightbox button:focus { outline: none; }
+.lightbox button:focus-visible { outline: 2px solid #ff3fd2; outline-offset: 2px; }
+.lb-strip {
+  position: absolute; left: 0; right: 0; bottom: 14px; display: flex; gap: 8px;
+  justify-content: safe center; overflow-x: auto; padding: 4px 16px;
+}
+.lb-strip button { flex: 0 0 auto; padding: 0; border-radius: 4px; overflow: hidden; opacity: .5; outline: 2px solid transparent; }
+.lb-strip button.on { opacity: 1; outline-color: #ff3fd2; }
+.lb-strip img { width: 64px; height: 64px; object-fit: cover; display: block; }
+@media (max-width: 640px) {
+  .lightbox { padding: 48px 8px 100px; }
+  .lb-prev, .lb-next { display: none; }
+  .proj .thumb .gallery img { aspect-ratio: 16 / 10; }
+}
+
 @media (max-width: 640px) {
   h1 { font-size: 1.9rem; }
   .about { flex-direction: column; }
