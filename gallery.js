@@ -41,6 +41,10 @@ const GALLERIES = {
     { src: "assets/parakeyt-05.jpg", w: 908, h: 1014, cap: "Generated plate and case in CadQuery" },
     { src: "assets/parakeyt-06.png", w: 670, h: 670, cap: "The ParaKeyt logo" },
   ],
+  lunabotics: [
+    { video: "assets/luna-01.mp4", src: "assets/luna-01.jpg", w: 360, h: 640, cap: "Bucket-ladder excavator running on the bench" },
+    { video: "assets/luna-02.mp4", src: "assets/luna-02.jpg", w: 360, h: 854, cap: "The bucket ladder dumping material into the collection bin" },
+  ],
 };
 
 (() => {
@@ -61,9 +65,11 @@ const GALLERIES = {
   }
   function preloadGallery(name) {
     (GALLERIES[name] || []).forEach((p, k) => { load(small(p.src)); if (k < 3) load(p.src); });
+    const v = (GALLERIES[name] || []).find(p => p.video);
+    if (v && !pending.has(v.video)) { const l = document.createElement("link"); l.rel = "preload"; l.as = "fetch"; l.href = v.video; document.head.appendChild(l); pending.set(v.video, 1); }
   }
 
-  let box, img, cap, count, strip, spin, list = [], i = 0, lastFocus = null;
+  let box, img, vid, cap, count, strip, spin, list = [], i = 0, lastFocus = null;
 
   function build() {
     box = document.createElement("div");
@@ -74,12 +80,14 @@ const GALLERIES = {
     box.innerHTML =
       '<button class="lb-close" aria-label="Close">&times;</button>' +
       '<button class="lb-prev" aria-label="Previous photo">&#8249;</button>' +
-      '<figure><div class="lb-frame"><img alt=""><span class="lb-spin" aria-hidden="true"></span></div>' +
+      '<figure><div class="lb-frame"><img alt=""><video playsinline muted loop controls preload="auto" hidden></video><span class="lb-spin" aria-hidden="true"></span></div>' +
       '<figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>' +
       '<button class="lb-next" aria-label="Next photo">&#8250;</button>' +
       '<div class="lb-strip"></div>';
     document.body.appendChild(box);
     img = box.querySelector(".lb-frame img");
+    vid = box.querySelector(".lb-frame video");
+    vid.addEventListener("playing", () => { spin.hidden = true; });
     spin = box.querySelector(".lb-spin");
     cap = box.querySelector(".lb-cap");
     count = box.querySelector(".lb-count");
@@ -109,8 +117,10 @@ const GALLERIES = {
     const narrow = innerWidth <= 640;
     const maxW = innerWidth - (narrow ? 16 : 128), maxH = innerHeight - 180;
     const k = Math.min(maxW / it.w, maxH / it.h, narrow ? 3 : 1.6);
-    img.style.width = Math.round(it.w * k) + "px";
-    img.style.height = Math.round(it.h * k) + "px";
+    for (const el of [img, vid]) {
+      el.style.width = Math.round(it.w * k) + "px";
+      el.style.height = Math.round(it.h * k) + "px";
+    }
   }
   addEventListener("resize", () => { if (box && !box.hidden) fit(); });
 
@@ -123,6 +133,14 @@ const GALLERIES = {
     [...strip.children].forEach((t, k) => t.classList.toggle("on", k === i));
     const on = strip.children[i];
     if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    vid.pause();
+    if (item.video) {
+      img.hidden = true; vid.hidden = false; spin.hidden = false;
+      vid.poster = item.src; vid.src = item.video; fit();
+      const p = vid.play(); if (p) p.catch(() => { spin.hidden = true; });
+      return;
+    }
+    vid.hidden = true; vid.removeAttribute("src"); vid.load(); img.hidden = false;
     if (loaded.has(item.src)) {
       img.src = item.src; img.classList.remove("lo"); spin.hidden = true;
       fit();
@@ -134,7 +152,7 @@ const GALLERIES = {
         img.src = item.src; img.classList.remove("lo"); spin.hidden = true;
       });
     }
-    [i + 1, i - 1, i + 2].forEach(k => load(list[(k + list.length) % list.length].src));
+    [i + 1, i - 1, i + 2].forEach(k => { const n = list[(k + list.length) % list.length]; if (!n.video) load(n.src); });
   }
 
   function open(name, start) {
@@ -147,6 +165,7 @@ const GALLERIES = {
       t.type = "button";
       t.setAttribute("aria-label", "Photo " + (k + 1));
       t.innerHTML = '<img src="' + small(p.src) + '" alt="" width="64" height="64">';
+      if (p.video) t.classList.add("vid");
       t.onclick = () => show(k);
       strip.appendChild(t);
     });
@@ -159,6 +178,7 @@ const GALLERIES = {
 
   function close() {
     box.hidden = true;
+    vid.pause();
     document.documentElement.classList.remove("lb-open");
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
