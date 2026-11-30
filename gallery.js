@@ -5,16 +5,11 @@ const GALLERIES = {
   forte: [
     { src: "assets/forte-01.jpg", cap: "ForTe, assembled" },
     { src: "assets/forte-02.jpg", cap: "Machined parts laid out before assembly" },
-    { src: "assets/forte-03.jpg", cap: "Partway through assembly" },
-    { src: "assets/forte-04.jpg", cap: "Partway through assembly, from the other side" },
-    { src: "assets/forte-05.jpg", cap: "The parts from above" },
-    { src: "assets/forte-06.jpg", cap: "Gearboxes, pulleys, and housings next to the shoulder" },
-    { src: "assets/forte-07.jpg", cap: "Motor bring-up bench: two actuators, the CAN board, and a bench supply" },
-    { src: "assets/forte-08.jpg", cap: "Teensy-based CAN board" },
-    { src: "assets/forte-09.jpg", cap: "Two actuators on a printed test mount" },
-    { src: "assets/forte-10.jpg", cap: "The bring-up bench from above" },
-    { src: "assets/forte-11.jpg", cap: "Encoder board wired to an STM32 Nucleo" },
-    { src: "assets/forte-12.jpg", cap: "Encoder board and Nucleo, from above" },
+    { src: "assets/forte-03.jpg", cap: "The parts and partial assembly, from above" },
+    { src: "assets/forte-04.jpg", cap: "Motor bring-up bench: two actuators, the CAN board, and a bench supply" },
+    { src: "assets/forte-05.jpg", cap: "Teensy-based CAN board" },
+    { src: "assets/forte-06.jpg", cap: "Two actuators on a printed test mount" },
+    { src: "assets/forte-07.jpg", cap: "Encoder board wired to an STM32 Nucleo" },
   ],
 };
 
